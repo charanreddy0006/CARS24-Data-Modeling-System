@@ -9,6 +9,7 @@ An educational used-car marketplace data model. This project does not describe C
 | Day 1 | Complete | Requirements and logical model review: [Day 1 validation report](docs/10_day1_validation_report.md). |
 | Day 2 | Complete and checkpointed | SQL Server schema, constraints, indexes, and fixtures: [Day 2 implementation report](docs/12_day2_implementation_report.md). |
 | Day 3 | **COMPLETE** | Operator-reported runtime PASS for preflight, all six generation phases, independent verification where packaged, and final validator. See [completion report](docs/26_day3_completion_report.md). |
+| Day 4 | **COMPLETE** | Corrected report pack executed successfully by the operator; six result sets returned. Seven static tests pass. See [Day 4 report package documentation](docs/30_day4_operational_reporting.md). |
 
 ## Day 3 generated cohorts
 
@@ -37,4 +38,15 @@ The operator previously verified local SQLCMD access from normal Windows CMD und
 
 ## Limitations and next milestone
 
-The data is synthetic and depends on the documented Day 2 baseline. `DBCC CHECKCONSTRAINTS` and application validations cover declared and implemented rules only. The model has no odometer/mileage field or company-owner entity, so those concepts are not represented as normalized data. Day 3 is complete; the next planned milestone is Day 4 planning. Day 4 work was not started in this update.
+The data is synthetic and depends on the documented Day 2 baseline. `DBCC CHECKCONSTRAINTS` and application validations cover declared and implemented rules only. The model has no odometer/mileage field or company-owner entity, so those concepts are not represented as normalized data. Day 4 adds reports over the current OLTP model; it is not an analytics warehouse. The corrected report pack has operator-reported successful SQL Server execution. After review, the next logical milestone is to define least-privilege access, privacy, and retention requirements before adding an application/API or broader analytics layer.
+
+## Day 4 operational reports
+
+The read-only report pack contains six result sets for inventory, acquisition stages, listing engagement, commercial/financial activity, fulfillment cases, and inventory movements. The operator reports that the corrected script ran without SQL errors and returned **26, 8, 35, 12, 26, and 63 rows** respectively (**170 total**). The commercial/financial result includes four `SALES_ORDER` status groups (CANCELLED 3, COMPLETED 8, CONFIRMED 7, DRAFT 1); each has NULL amount because the order header has no amount column. It also represents 19 order items, 27 payment attempts, and 6 refund attempts. These are operator-reported SQL Server results, not a Codex execution. See [Day 4 scope, runtime evidence, and tests](docs/30_day4_operational_reporting.md). Run static tests with:
+
+```cmd
+python -m pip install -r requirements-dev.txt
+python -B -m unittest discover -s tests -v
+```
+
+The exact operator command and result-set row counts are in the [Day 4 report package documentation](docs/30_day4_operational_reporting.md). No SQL was executed by Codex.
